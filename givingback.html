@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NITJ Alumni | Giving Back</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/46aac33939.js" crossorigin="anonymous"></script>
+
+<style>
+
+/* ================= GENERAL ================ */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: "Inter",sans-serif;
+    overflow-x:hidden;
+    background:#0a0e27;
+    color:#e8eaf6;
+}
+
+/* ================= SIDEBAR ================ */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:280px;
+    height:100vh;
+    background:linear-gradient(165deg, #0a1128 0%, #1a1f3a 100%);
+    border-right:1px solid rgba(255,255,255,0.08);
+    overflow-y:auto;
+    padding:30px 20px;
+    z-index:100;
+    backdrop-filter:blur(20px);
+    box-shadow:4px 0 40px rgba(0,0,0,0.5);
+}
+
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-track{background:transparent;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:10px;}
+
+.sidebar img{
+    height:55px;
+    margin-bottom:12px;
+    filter:drop-shadow(0 2px 8px rgba(59,130,246,0.5));
+    transition:transform 0.3s;
+}
+.sidebar img:hover{transform:scale(1.05);}
+
+.sidebar h3{
+    margin:0;
+    background:linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    font-weight:700;
+    font-size:20px;
+    margin-bottom:4px;
+}
+
+.sidebar small{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.sidebar ul{
+    padding:0;
+    margin-top:35px;
+    list-style:none;
+}
+
+.sidebar li{
+    padding:0;
+    margin-bottom:8px;
+}
+
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:#cbd5e1;
+    font-weight:600;
+    font-size:14px;
+    padding:12px 16px;
+    border-radius:10px;
+    transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position:relative;
+    overflow:hidden;
+}
+
+.sidebar a::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(96,165,250,0.1) 100%);
+    transform:translateX(-100%);
+    transition:transform 0.3s;
+}
+
+.sidebar a:hover{
+    color:#ffffff;
+    background:rgba(59,130,246,0.15);
+    transform:translateX(5px);
+}
+
+.sidebar a:hover::before{
+    transform:translateX(0);
+}
+
+/* MOBILE BUTTON */
+#toggleSidebar{
+    display:none;
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color:white;
+    padding:12px 16px;
+    border:none;
+    border-radius:12px;
+    z-index:500;
+    cursor:pointer;
+    box-shadow:0 4px 20px rgba(59,130,246,0.4);
+    transition:all 0.3s;
+}
+
+#toggleSidebar:hover{
+    transform:scale(1.05);
+    box-shadow:0 6px 30px rgba(59,130,246,0.6);
+}
+
+#giveBackBtn{
+    position:fixed;
+    top:20px;
+    left:80px;
+    background:linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:12px;
+    z-index:500;
+    cursor:pointer;
+    box-shadow:0 4px 20px rgba(236,72,153,0.5);
+    transition:all 0.3s;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.5px;
+}
+
+#giveBackBtn:hover{
+    transform:scale(1.05);
+    box-shadow:0 6px 30px rgba(236,72,153,0.7);
+    background:linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+}
+
+/* QR Modal */
+.qr-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.85);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+    animation:fadeIn 0.3s;
+}
+
+.qr-modal.show{
+    display:flex;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.qr-content{
+    background:linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.1);
+    position:relative;
+    animation:slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp{
+    from{transform:translateY(50px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+.qr-content h2{
+    margin:0 0 15px 0;
+    background:linear-gradient(135deg, #60a5fa 0%, #ec4899 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    font-size:28px;
+}
+
+.qr-content p{
+    color:#94a3b8;
+    margin-bottom:25px;
+    font-size:15px;
+}
+
+.qr-code{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    display:inline-block;
+    margin-bottom:20px;
+    box-shadow:0 8px 32px rgba(59,130,246,0.3);
+}
+
+.close-qr{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:rgba(239,68,68,0.2);
+    border:none;
+    color:#ef4444;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+    transition:all 0.3s;
+    font-weight:700;
+}
+
+.close-qr:hover{
+    background:rgba(239,68,68,0.4);
+    transform:rotate(90deg);
+}
+
+/* ================= MAIN CONTENT ================ */
+.main{
+    margin-left:280px;
+    padding:60px 50px;
+    width:calc(100% - 280px);
+    background:#0a0e27;
+    min-height:100vh;
+}
+
+.main h1{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin-bottom:20px;
+    background:linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #ec4899 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    animation:gradient 8s ease infinite;
+    background-size:200% 200%;
+    letter-spacing:-0.5px;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.main h2{
+    font-size:28px;
+    font-weight:700;
+    margin-top:50px;
+    margin-bottom:20px;
+    color:#f1f5f9;
+    position:relative;
+    padding-left:20px;
+}
+
+.main h2::before{
+    content:'';
+    position:absolute;
+    left:0;
+    top:50%;
+    transform:translateY(-50%);
+    width:6px;
+    height:30px;
+    background:linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+    border-radius:3px;
+}
+
+.main p{
+    line-height:1.8;
+    font-size:16px;
+    color:#cbd5e1;
+    margin:15px 0;
+}
+
+.main ul{
+    line-height:1.9;
+    font-size:15px;
+    margin-left:25px;
+    color:#cbd5e1;
+}
+
+.main ul li{
+    margin-bottom:10px;
+    position:relative;
+    padding-left:10px;
+}
+
+.main ul li::marker{
+    color:#3b82f6;
+}
+
+.main ul li b{
+    color:#60a5fa;
+    font-weight:600;
+}
+
+/* ================= DONATION CARDS ================ */
+.cards-holder{
+    margin-top:60px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:center;
+}
+
+.card{
+    width:300px;
+    background:linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+    border-radius:20px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
+    opacity:0;
+    transition:opacity 0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 60px rgba(59,130,246,0.3);
+    border-color:rgba(59,130,246,0.3);
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+.card i{
+    color:#3b82f6;
+    font-size:45px;
+    margin-bottom:20px;
+    transition:all 0.4s;
+}
+
+.card:hover i{
+    transform:scale(1.2) rotateY(360deg);
+    color:#60a5fa;
+}
+
+.card h3{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:12px;
+    color:#f1f5f9;
+}
+
+.card p{
+    color:#94a3b8;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.card button{
+    background:linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color:white;
+    border:none;
+    padding:14px 20px;
+    width:85%;
+    font-weight:700;
+    font-size:14px;
+    border-radius:12px;
+    margin-top:10px;
+    cursor:pointer;
+    transition:all 0.3s;
+    box-shadow:0 4px 15px rgba(59,130,246,0.4);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+}
+
+.card button:hover{
+    transform:scale(1.05);
+    box-shadow:0 6px 25px rgba(59,130,246,0.6);
+    background:linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* ================= FOOTER IMAGE ================ */
+.footer-image{
+    margin-top:60px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+.footer-image img{
+    width:100%;
+    display:block;
+    transition:transform 0.5s;
+}
+
+.footer-image:hover img{
+    transform:scale(1.05);
+}
+
+/* ================= FOOTER ================ */
+footer{
+    background:linear-gradient(165deg, #0f172a 0%, #020617 100%);
+    color:#e2e8f0;
+    padding:50px 40px;
+    margin-top:0;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+footer img{
+    height:60px;
+    filter:drop-shadow(0 2px 8px rgba(59,130,246,0.3));
+}
+
+footer a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:700;
+    transition:all 0.3s;
+}
+
+footer a:hover{
+    color:#93c5fd;
+    text-shadow:0 0 10px rgba(59,130,246,0.5);
+}
+
+footer .row{
+    margin-top:15px;
+    line-height:1.8;
+    font-size:15px;
+    color:#cbd5e1;
+}
+
+footer .row i{
+    color:#3b82f6;
+    margin-right:10px;
+    width:20px;
+}
+
+footer .social{
+    margin-top:20px;
+}
+
+footer .social i{
+    margin:0 10px;
+    font-size:22px;
+    color:#60a5fa;
+    cursor:pointer;
+    transition:all 0.3s;
+}
+
+footer .social i:hover{
+    color:#93c5fd;
+    transform:translateY(-3px) scale(1.2);
+}
+
+footer p{
+    font-size:14px;
+    margin-top:25px;
+    color:#94a3b8;
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding-top:20px;
+}
+
+/* Glowing accent image */
+.main img{
+    border-radius:15px;
+    box-shadow:0 8px 32px rgba(59,130,246,0.3);
+    transition:all 0.4s;
+}
+
+.main img:hover{
+    transform:scale(1.02);
+    box-shadow:0 12px 48px rgba(59,130,246,0.5);
+}
+
+/* ================= RESPONSIVE ================ */
+@media(max-width:900px){
+    #toggleSidebar{display:block;}
+    #giveBackBtn{
+        left:70px;
+        padding:12px 16px;
+        font-size:13px;
+    }
+    .sidebar{
+        left:-300px;
+        transition:left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar.open{left:0;}
+    .main{
+        margin-left:0;
+        width:100%;
+        padding:40px 25px;
+    }
+    .main h1{font-size:36px;}
+    .main h2{font-size:24px;}
+    .cards-holder{gap:20px;}
+    .card{width:100%;max-width:350px;}
+}
+
+@media(max-width:600px){
+    .main h1{font-size:28px;}
+    .main{padding:30px 20px;}
+    #giveBackBtn{
+        left:10px;
+        top:70px;
+        font-size:12px;
+        padding:10px 14px;
+    }
+    .qr-content{
+        padding:30px 20px;
+        margin:20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- --------------- Sidebar --------------- -->
+<button id="toggleSidebar">☰</button>
+<button id="giveBackBtn">💝 GIVE BACK</button>
+
+<div class="sidebar" id="side">
+    <img src="img/logo.png" alt="NITJ Logo">
+    <h3>NITJ Alumni</h3>
+    <small>Dr. B R Ambedkar NIT Jalandhar</small>
+
+    <ul>
+        <li><a href="index.html">1. Home</a></li>
+        <li><a href="affaircell.html">2. Alumni Affair Cell</a></li>
+        <li><a href="nitjaa.html">3. NITJAA</a></li>
+        <li><a href="chapters.html">4. Chapters</a></li>
+        <li><a href="givingback.html">5. Giving Back</a></li>
+        <li><a href="#contact_reference">6. Contact</a></li>
+    </ul>
+</div>
+
+<!-- --------------- MAIN CONTENT --------------- -->
+<div class="main">
+
+    <h1>GIVING BACK</h1>
+
+    <h2>Donate an amount for support in:</h2>
+    <ul>
+      <li>Infrastructure & Facilities</li>
+      <li>Student Scholarships, Gold Medals</li>
+      <li>Tinkering Labs, Projects, Startups</li>
+      <li>Academics, Research & Patents</li>
+      <li>Faculty Welfare</li>
+      <li>Community Outreach</li>
+      <li>Environmental Sustainability</li>
+      <li>Any other activity proposed</li>
+    </ul>
+
+    <h2>Utilization of Funds</h2>
+    <p>The fund mobilized from donors will be used for facilities, development, student welfare & institutional growth.</p>
+
+    <h2>Infrastructure</h2>
+    <ul>
+        <li><b>Alumni House Canteen:</b> Minimum ₹250 Lakhs</li>
+        <li><b>Vehicles (Bus/SUV/E-Rickshaw):</b> Minimum ₹10 Lakhs</li>
+    </ul>
+
+    <h2>Students</h2>
+    <ul>
+        <li><b>Entrepreneurship Support:</b> ₹3 Lakhs</li>
+        <li><b>Tinkering Lab Setup:</b> ₹10 Lakhs</li>
+        <li>Tuition fee support for economically weaker students</li>
+        <li>Funding for attending research events — ₹50,000</li>
+        <li>Project research sponsorship — ₹2 Lakhs</li>
+        <li>Patent Filing Grant — ₹1 Lakh</li>
+    </ul>
+
+    <h2>Academics</h2>
+    <ul>
+        <li>Lecture Series by Eminent Speakers — ₹1 Lakh</li>
+        <li>Laboratory Equipment Setup — Min ₹2 Lakhs</li>
+        <li>Workshops/Seminars/Training Sponsorship</li>
+    </ul>
+
+    <h2>Centre of Excellence</h2>
+    <p>₹25 Lakhs per research chair, infrastructure + facility development.</p>
+
+    <h2>Community Outreach</h2>
+    <p>Support PRAYASH Initiative — minimum ₹1 Lakh.</p>
+
+    <h2>Faculty Welfare</h2>
+    <ul>
+        <li>Conference Sponsorship — ₹50,000</li>
+        <li>Research Fellowship — ₹2 Lakh/Year</li>
+        <li>Industry Interaction Support — ₹1 Lakh/month</li>
+    </ul>
+
+    <h2>Environmental Sustainability</h2>
+    <ul>
+        <li>Rainwater Harvesting</li>
+        <li>Tree Plantation</li>
+        <li>Green Innovation Projects</li>
+    </ul>
+
+    <p style="margin-top:30px;font-size:16px;">
+        📩 If you're willing to donate, mail us at  
+        <b style="font-style:italic;color:#60a5fa;">office.alumniaffairs@nitj.ac.in</b>
+    </p>
+
+    <img src="https://nitj.ac.in/files/1696417572560-unnamed.png" style="width:40%;margin-top:25px;" alt="Donation Info">
+
+<!-- --------------- Cards Section --------------- -->
+<div class="cards-holder">
+
+    <div class="card">
+        <i class="fa-solid fa-people-group"></i>
+        <h3>CONNECT</h3>
+        <p>Join alumni meets, networks, and events.</p>
+        <button onclick="window.open('https://nitj.ac.in/alumni_fundraising/login')">
+            CONNECT WITH US
+        </button>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-handshake"></i>
+        <h3>HIRE</h3>
+        <p>Recruit skilled and innovative NITJ students.</p>
+        <button onclick="window.open('https://ctp.nitj.ac.in')">
+            HIRE A GRAD
+        </button>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-heart"></i>
+        <h3>GIVE</h3>
+        <p>Your support shapes future innovators.</p>
+        <button onclick="window.open('https://nitj.ac.in/alumni_fundraising/login')">
+            GIVE TO NITJ
+        </button>
+    </div>
+
+</div>
+
+<!-- --------------- Footer IMAGE --------------- -->
+<div class="footer-image">
+    <img src="img/footer image.png" alt="Footer Banner">
+</div>
+
+</div>
+
+<!-- --------------- FOOTER --------------- -->
+<footer>
+
+    <div style="display:flex;align-items:center;gap:15px;">
+        <img src="img/SARC_logo.png" alt="SARC Logo">
+        <a href="givingback.html">SARC — NIT Jalandhar</a>
+    </div>
+
+<div class="row">
+    <i class="fas fa-map-marker-alt"></i> G.T Road, Amritsar Bypass, Jalandhar, Punjab  
+</div>
+
+<div class="row">
+    <i class="fas fa-envelope"></i> office.alumniaffairs@nitj.ac.in
+</div>
+
+<div class="row">
+    <i class="fas fa-phone"></i> +91-0181-5037855 | 2690301
+</div>
+
+<div class="social">
+    <i class="fab fa-facebook"></i>
+    <i class="fab fa-twitter"></i>
+    <i class="fab fa-linkedin"></i>
+    <i class="fab fa-instagram"></i>
+    <i class="fab fa-youtube"></i>
+</div>
+
+<p>© 2022 NIT Jalandhar — All Rights Reserved</p>
+
+</footer>
+
+<!-- QR Code Modal -->
+<div class="qr-modal" id="qrModal">
+    <div class="qr-content">
+        <button class="close-qr" onclick="closeQR()">×</button>
+        <h2>💝 Support NITJ</h2>
+        <p>Scan the QR code to make your donation</p>
+        <div class="qr-code" id="qrCodeContainer"></div>
+        <p style="color:#60a5fa;font-weight:600;">Thank you for giving back! 🙏</p>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+document.getElementById("toggleSidebar").onclick=()=>{
+    document.querySelector(".sidebar").classList.toggle("open");
+};
+
+// Generate QR Code on button click
+document.getElementById("giveBackBtn").onclick=()=>{
+    document.getElementById("qrModal").classList.add("show");
+    
+    // Clear previous QR if exists
+    const container = document.getElementById("qrCodeContainer");
+    container.innerHTML = '';
+    
+    // Generate new QR code
+    new QRCode(container, {
+        text: "upi://pay?pa=office.alumniaffairs@nitj&pn=NITJ Alumni&cu=INR",
+        width: 256,
+        height: 256,
+        colorDark: "#0054A6",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+};
+
+function closeQR(){
+    document.getElementById("qrModal").classList.remove("show");
+}
+
+// Close on backdrop click
+document.getElementById("qrModal").onclick=(e)=>{
+    if(e.target.id === "qrModal"){
+        closeQR();
+    }
+};
+</script>
+
+</body>
+</html>
